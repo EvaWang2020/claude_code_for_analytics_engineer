@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Raw landing tables loaded from the POS / loyalty systems (CSV files in data/raw)."
+    meta:
+      external_location: "read_csv_auto('{{ var('raw_path') }}/{name}.csv', header=true)"
+    tables:
+      - name: stores
+      - name: products
+      - name: customers
+      - name: orders
+      - name: order_items

@@ -1,0 +1,16 @@
+# Course environment for "Claude Code for Data Analysts"
+# Install with:  pip install -r requirements.txt
+
+dbt-core>=1.9,<2.0
+dbt-duckdb>=1.9,<2.0
+duckdb>=1.1
+
+pyspark>=3.5            # Lesson 3 (a local JDK 17+ must also be installed).
+                       # The notebooks/scripts set spark.sql.ansi.enabled=true
+                       # explicitly, so Lesson 3's strict-parsing lesson reproduces on
+                       # both Spark 3.5 and Spark 4.x — no exact version pin needed.
+
+# notebook tooling
+jupyterlab>=4.0
+notebook>=7.0
+pandas>=2.0

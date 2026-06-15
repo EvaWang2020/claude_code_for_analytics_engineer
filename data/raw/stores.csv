@@ -1,0 +1,13 @@
+store_id,store_name,city,state,open_date,store_type
+1,Seattle Downtown,Seattle,WA,2022-08-02,flagship
+2,Portland Uptown,Portland,OR,2020-07-17,flagship
+3,San Francisco Downtown,San Francisco,CA,2019-10-13,kiosk
+4,Austin Downtown,Austin,TX,2022-01-21,kiosk
+5,Denver Downtown,Denver,CO,2021-05-14,flagship
+6,Chicago Uptown,Chicago,IL,2019-07-11,flagship
+7,Boston Central,Boston,MA,2021-10-31,flagship
+8,New York Uptown,New York,NY,2022-02-23,kiosk
+9,Atlanta Central,Atlanta,GA,2022-08-23,standard
+10,Nashville Market,Nashville,TN,2020-03-27,kiosk
+11,Minneapolis Downtown,Minneapolis,MN,2020-07-23,flagship
+12,Phoenix Market,Phoenix,AZ,2022-11-30,standard

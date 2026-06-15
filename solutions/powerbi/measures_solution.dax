@@ -1,0 +1,16 @@
+// Reference answers for the DAX exercises in powerbi/model/measures.dax
+
+Revenue MTD =
+TOTALMTD ( [Total Revenue], dim_date[date_day] )
+
+Revenue 7-Day Avg =
+AVERAGEX (
+    DATESINPERIOD ( dim_date[date_day], MAX ( dim_date[date_day] ), -7, DAY ),
+    [Total Revenue]
+)
+
+Revenue Rank by Store =
+RANKX ( ALL ( dim_stores[store_name] ), [Total Revenue], , DESC )
+
+% of Total Revenue =
+DIVIDE ( [Total Revenue], CALCULATE ( [Total Revenue], ALL ( dim_stores ) ) )

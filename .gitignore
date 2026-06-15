@@ -1,0 +1,21 @@
+# dbt
+analytics/target/
+analytics/dbt_packages/
+analytics/logs/
+analytics/package-lock.yml
+warehouse.duckdb
+warehouse.duckdb.wal
+
+# generated outputs
+data/exports/
+data/clean/
+
+# python / jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# os
+.DS_Store

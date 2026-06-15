@@ -1,0 +1,22 @@
+name: 'northwind'
+version: '1.0.0'
+config-version: 2
+profile: 'northwind'
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  # Where the raw CSV landing files live, relative to this project dir.
+  raw_path: "../data/raw"
+
+models:
+  northwind:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

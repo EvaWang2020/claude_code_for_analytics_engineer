@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: dim_stores
+    description: "One row per store location."
+    columns:
+      - name: store_id
+        description: "Primary key."
+        data_tests: [unique, not_null]
+
+  - name: dim_products
+    description: "One row per product, with margin metrics."
+    columns:
+      - name: product_id
+        data_tests: [unique, not_null]
+      - name: category
+        data_tests:
+          - accepted_values:
+              values: ['Coffee', 'Tea', 'Food', 'Retail']
+
+  - name: dim_customers
+    description: "One row per loyalty member."
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+
+  - name: fct_order_items
+    description: "Core fact table — one row per order line item, with revenue, cost and margin."
+    columns:
+      - name: order_item_id
+        description: "Primary key (grain = order line item)."
+        data_tests: [unique, not_null]
+      - name: store_id
+        data_tests:
+          - relationships:
+              to: ref('dim_stores')
+              field: store_id
+      - name: product_id
+        data_tests:
+          - relationships:
+              to: ref('dim_products')
+              field: product_id
+      - name: revenue
+        data_tests:
+          - dbt_utils.accepted_range:
+              min_value: 0
+
+  - name: fct_daily_sales
+    description: "Daily revenue, units and margin by store. The model the Power BI dashboard reads from."
+    columns:
+      - name: order_date
+        data_tests: [not_null]

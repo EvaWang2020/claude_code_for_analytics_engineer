@@ -1,0 +1,31 @@
+product_id,product_name,category,unit_price,unit_cost
+1,Espresso,Coffee,2.75,0.55
+2,Americano,Coffee,3.25,0.60
+3,Latte,Coffee,4.50,0.95
+4,Cappuccino,Coffee,4.25,0.90
+5,Flat White,Coffee,4.75,1.00
+6,Cold Brew,Coffee,4.95,0.85
+7,Mocha,Coffee,5.25,1.20
+8,Macchiato,Coffee,4.00,0.85
+9,Drip Coffee,Coffee,2.50,0.40
+10,Nitro Cold Brew,Coffee,5.50,1.10
+11,Green Tea,Tea,3.25,0.45
+12,Chai Latte,Tea,4.75,0.95
+13,Earl Grey,Tea,3.25,0.45
+14,Matcha Latte,Tea,5.25,1.30
+15,Herbal Tea,Tea,3.00,0.40
+16,Croissant,Food,3.75,1.10
+17,Blueberry Muffin,Food,3.50,0.95
+18,Avocado Toast,Food,8.50,3.20
+19,Bagel & Cream Cheese,Food,4.25,1.30
+20,Chocolate Chip Cookie,Food,2.95,0.70
+21,Banana Bread,Food,3.95,1.05
+22,Breakfast Sandwich,Food,6.50,2.40
+23,Granola Bowl,Food,7.25,2.60
+24,Bottled Water,Retail,2.25,0.50
+25,Sparkling Water,Retail,3.00,0.75
+26,Coffee Beans 12oz,Retail,16.00,6.50
+27,Travel Mug,Retail,24.00,9.00
+28,Gift Card,Retail,25.00,0.00
+29,Reusable Cup,Retail,12.00,4.50
+30,Bottled Juice,Retail,4.50,1.40

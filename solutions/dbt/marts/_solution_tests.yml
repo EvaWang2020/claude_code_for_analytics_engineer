@@ -1,0 +1,19 @@
+# Reference tests for the Lesson 4 dbt exercises.
+# Copy these models into analytics/models/marts/ (and merge these tests into
+# _marts.yml) to run them.
+version: 2
+models:
+  - name: dim_date
+    description: "Date spine covering the order history, with calendar attributes."
+    columns:
+      - name: date_day
+        data_tests: [unique, not_null]
+  - name: fct_customer_monthly
+    description: "One row per loyalty customer per month, with orders, units, revenue and margin."
+    columns:
+      - name: customer_id
+        data_tests: [not_null]
+      - name: revenue
+        data_tests:
+          - dbt_utils.accepted_range:
+              min_value: 0

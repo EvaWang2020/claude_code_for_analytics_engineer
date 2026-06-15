@@ -1,0 +1,8 @@
+# Local DuckDB target — zero infrastructure, just a file on disk.
+northwind:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "../warehouse.duckdb"
+      threads: 4

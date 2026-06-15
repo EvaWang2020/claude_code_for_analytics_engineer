@@ -1,0 +1,41 @@
+// DAX measure library for the Northwind Coffee dashboard.
+// These are plain-text definitions you paste into Power BI (or keep in your .pbip).
+// Claude Code can write, explain and debug DAX. Try in the terminal:
+//   "explain what the Revenue YoY % measure does, step by step"
+//   "write a DAX measure for 30-day rolling average revenue"
+
+// ---- Base measures (worked examples) ----
+Total Revenue = SUM ( fct_daily_sales[revenue] )
+
+Total Orders = SUM ( fct_daily_sales[order_count] )
+
+Units Sold = SUM ( fct_daily_sales[units_sold] )
+
+Gross Margin = SUM ( fct_daily_sales[gross_margin] )
+
+Gross Margin % =
+DIVIDE ( [Gross Margin], [Total Revenue] )
+
+Avg Order Value =
+DIVIDE ( [Total Revenue], [Total Orders] )
+
+// ---- Time intelligence (worked example) ----
+Revenue PY =
+CALCULATE ( [Total Revenue], SAMEPERIODLASTYEAR ( dim_date[date_day] ) )
+
+Revenue YoY % =
+DIVIDE ( [Total Revenue] - [Revenue PY], [Revenue PY] )
+
+// ============================================================
+// EXERCISES — write these yourself with Claude Code.
+// Reference answers live in solutions/powerbi/measures_solution.dax
+// ============================================================
+
+// TODO 1: "Revenue MTD" — month-to-date revenue using TOTALMTD or DATESMTD.
+
+// TODO 2: "Revenue 7-Day Avg" — trailing 7-day average of daily revenue.
+
+// TODO 3: "Revenue Rank by Store" — rank stores by Total Revenue (RANKX).
+
+// TODO 4: "% of Total Revenue" — each store's share of company-wide revenue
+//         (ALL to remove the store filter).

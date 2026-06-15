@@ -1,0 +1,5 @@
+packages:
+  # Installed from GitHub. The usual hub.getdbt.com source works too once your
+  # network allows it; this repo just uses the git mirror.
+  - git: "https://github.com/dbt-labs/dbt-utils.git"
+    revision: "1.3.0"
